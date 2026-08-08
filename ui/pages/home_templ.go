@@ -52,7 +52,7 @@ func Home() templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"runtime-status\"><span class=\"runtime-status__dot\"></span> Runtime online</div></header><section class=\"hero\"><div class=\"hero__content\"><span class=\"eyebrow\">AGENT PLATFORM</span><h1 class=\"hero__title\">Inteligência especializada,<br>pronta para agir.</h1><p class=\"hero__description\">Crie e execute agentes especializados para tarefas específicas dentro dos seus sistemas.</p><div class=\"hero__actions\"><a class=\"button button--primary\" href=\"/agents\">Explorar plataforma <span aria-hidden=\"true\">→</span></a> <a class=\"button button--secondary\" href=\"/api/health\">Verificar runtime</a></div></div><div class=\"hero__visual\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"runtime-status\"><span class=\"runtime-status__dot\"></span> Runtime online</div></header><section class=\"hero\"><div class=\"hero__content\"><span class=\"eyebrow\">SPECIALIZED AGENT PLATFORM</span><h1 class=\"hero__title\">Inteligência especializada,<br>pronta para agir.</h1><p class=\"hero__description\">Crie e execute agentes especializados para tarefas específicas dentro dos seus sistemas.</p><div class=\"hero__actions\"><a class=\"button button--primary\" href=\"/agents\">Explorar plataforma <span aria-hidden=\"true\">→</span></a> <a class=\"button button--secondary\" href=\"/api/health\">Verificar runtime</a></div></div><div class=\"hero__visual\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

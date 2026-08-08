@@ -1,4 +1,10 @@
-.PHONY: generate fmt vet test build run check
+.PHONY: dev generate fmt vet test build run check
+
+dev:
+	go tool templ generate \
+		--watch \
+		--proxy="http://127.0.0.1:8080" \
+		--cmd="go run ./cmd/server"
 
 generate:
 	go tool templ generate

@@ -1,16 +1,36 @@
 package main
 
 import (
+	"context"
 	"errors"
 	"log/slog"
 	"net/http"
 	"os"
-	"time"
+	"os/signal"
+	"syscall"
 
+	"github.com/freitaseric/aresta/internal/config"
 	"github.com/freitaseric/aresta/internal/web"
 )
 
 func main() {
+	if err := run(); err != nil {
+		slog.Error(
+			"application stopped",
+			"error",
+			err,
+		)
+
+		os.Exit(1)
+	}
+}
+
+func run() error {
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+
 	logger := slog.New(
 		slog.NewTextHandler(
 			os.Stdout,
@@ -18,20 +38,62 @@ func main() {
 		),
 	)
 
+	slog.SetDefault(logger)
+
 	router := web.NewRouter()
 
 	server := &http.Server{
-		Addr:              ":8080",
+		Addr:              cfg.HTTP.Addr,
 		Handler:           router,
-		ReadHeaderTimeout: 5 * time.Second,
+		ReadHeaderTimeout: cfg.HTTP.ReadHeaderTimeout,
+		IdleTimeout:       cfg.HTTP.IdleTimeout,
 	}
 
-	logger.Info("aresta server started", "address", server.Addr)
+	ctx, stop := signal.NotifyContext(
+		context.Background(),
+		os.Interrupt,
+		syscall.SIGTERM,
+	)
 
-	err := server.ListenAndServe()
+	defer stop()
 
-	if err != nil && !errors.Is(err, http.ErrServerClosed) {
-		logger.Error("server stopped unexpectedly", "error", err)
-		os.Exit(1)
+	serverErrors := make(
+		chan error,
+		1,
+	)
+
+	go func() {
+		logger.Info("aresta server started.", "address", cfg.HTTP.Addr, "environment", cfg.Environment)
+		serverErrors <- server.ListenAndServe()
+	}()
+
+	select {
+	case <-ctx.Done():
+		logger.Info("shutdown signal received")
+
+	case err := <-serverErrors:
+		if !errors.Is(err, http.ErrServerClosed) {
+			return err
+		}
+
+		return nil
 	}
+
+	shutdownCtx, cancel := context.WithTimeout(
+		context.Background(),
+		cfg.HTTP.ShutdownTimeout,
+	)
+	defer cancel()
+
+	logger.Info(
+		"shutting down server",
+		"timeout",
+		cfg.HTTP.ShutdownTimeout,
+	)
+
+	if err := server.Shutdown(shutdownCtx); err != nil {
+		return err
+	}
+
+	return nil
 }
