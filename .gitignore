@@ -1,0 +1,30 @@
+# Build
+/bin/
+/dist/
+*.exe
+*.out
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Runtime data
+/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

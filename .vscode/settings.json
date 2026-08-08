@@ -1,0 +1,30 @@
+{
+  "[go]": {
+    "editor.defaultFormatter": "golang.go",
+    "editor.insertSpaces": false,
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "always",
+      "source.sort.json": "always"
+    }
+  },
+  "[templ]": {
+    "editor.defaultFormatter": "a-h.templ",
+    "emmet.showAbbreviationSuggestions": true,
+    "emmet.triggerExpansionOnTab": true,
+    "editor.codeActionsOnSave": {
+      "source.assembly": "always",
+      "source.doc": "always",
+      "source.fixAll": "always",
+      "source.freesymbols": "always",
+      "source.organizeImports": "always",
+      "source.splitPackage": "always"
+    }
+  },
+  "[css]": {
+    "editor.suggest.insertMode": "replace",
+    "editor.defaultFormatter": "vscode.css-language-features",
+    "editor.formatOnSave": true
+  }
+}

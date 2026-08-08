@@ -1,0 +1,193 @@
+/* =========================================================
+   ARESTA DESIGN TOKENS
+   ========================================================= */
+
+:root {
+   /* Primitive tokens */
+   --pallete-charcoal: #0c0d0e;
+   --pallete-surface: #16181b;
+   --pallete-surface-elevated: #202328;
+
+   --pallete-warm-white: #f4f1ea;
+   --pallete-neutral: #8a8d91;
+
+   --pallete-amber: #ffb000;
+   --pallete-amber-hover: #ffbf33;
+
+   /* Semantic tokens */
+   --color-background: var(--pallete-charcoal);
+
+   --color-surface: var(--pallete-surface);
+   --color-surface-elevated: var(--pallete-surface-elevated);
+
+   --color-foreground: var(--pallete-warm-white);
+   --color-muted-foreground: var(--pallete-neutral);
+
+   --color-primary: var(--pallete-amber);
+   --color-primary-hover: var(--pallete-amber-hover);
+   --color-on-primary: var(--pallete-charcoal);
+
+   --color-border: rgb(244 241 234 / 12%);
+   --color-grid: rgb(255 255 255 / 4%);
+
+   --color-success: #51cf66;
+
+   /* Shape */
+   --radius-sm: 6px;
+   --radius-md: 10px;
+   --radius-lg: 16px;
+
+   /* Spacing */
+   --space-1: 0.25rem;
+   --space-2: 0.5rem;
+   --space-3: 0.75rem;
+   --space-4: 1rem;
+   --space-6: 1.5rem;
+   --space-8: 2rem;
+   --space-12: 3rem;
+   --space-16: 4rem;
+
+   /* Typography */
+   --font-sans:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+
+   --font-mono:
+      "JetBrains Mono",
+      "SFMono-Regular",
+      Consolas,
+      monospace;
+
+   /* Effects */
+   --shadow-soft: 0 8px 24px rgb(0 0 0 / 28%);
+}
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+   box-sizing: border-box;
+}
+
+html {
+   color-scheme: dark;
+}
+
+body {
+   margin: 0;
+   min-height: 100vh;
+   background: linear-gradient(var(--color-grid) 1px,
+         transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px), var(--color-background);
+   background-size: 48px 48px;
+   color: var(--color-foreground);
+   font-family: var(--font-sans);
+}
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.page {
+   min-height: 100vh;
+   display: grid;
+   place-items: center;
+   padding: var(--space-8);
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+   width: min(100%, 1100px);
+   min-height: 600px;
+   display: flex;
+   flex-direction: column;
+   padding: var(--space-8);
+   background:
+      linear-gradient(135deg,
+         rgb(255 176 0 / 4%),
+         transparent 40%),
+      var(--color-surface);
+   border: 1px solid var(--color-border);
+
+   border-radius: var(--radius-lg);
+   box-shadow: var(--shadow-soft);
+}
+
+.brand {
+   display: flex;
+   align-items: center;
+   gap: var(--space-3);
+   font-family: var(--font-mono);
+   font-size: 1rem;
+   font-weight: 700;
+   letter-spacing: 0.3rem;
+}
+
+.brand-mark {
+   display: grid;
+   place-items: center;
+   width: 34px;
+   height: 34px;
+   color: var(--color-on-primary);
+   background: var(--color-primary);
+   border-radius: var(--radius-sm);
+}
+
+.hero-content {
+   margin: auto 0;
+}
+
+.eyebrow {
+   display: block;
+   margin-bottom: var(--space-6);
+   color: var(--color-primary);
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+   letter-spacing: 0.18em;
+}
+
+h1 {
+   margin: 0;
+   max-width: 800px;
+   font-size: clamp(2.5rem, 7vw, 5.5rem);
+   line-height: 0.98;
+   letter-spacing: -0.05em;
+}
+
+.hero-content>p {
+   margin-top: var(--space-8);
+   color: var(--color-muted-foreground);
+   font-family: var(--font-mono);
+}
+
+.status {
+   width: fit-content;
+   display: flex;
+   align-items: center;
+   gap: var(--space-2);
+   margin-top: var(--space-8);
+   padding: var(--space-2), var(--space-3);
+   border: 1px solid var(--color-border);
+   border-radius: 999px;
+   color: var(--color-muted-foreground);
+   font-family: var(--font-mono);
+   font-size: 0.75rem;
+}
+
+.status-dot {
+   width: 8px;
+   height: 8px;
+   background: var(--color-success);
+   border-radius: 50%;
+   box-shadow: 0 0 12px rgb(81 207 102 / 50%);
+}
