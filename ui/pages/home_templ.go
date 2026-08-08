@@ -9,6 +9,7 @@ import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
 import "github.com/freitaseric/aresta/ui/layouts"
+import "github.com/freitaseric/aresta/ui/components"
 
 func Home() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
@@ -43,7 +44,23 @@ func Home() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<main class=\"page\"><section class=\"hero\"><div class=\"brand\"><span class=\"brand-mark\">A</span> <span>ARESTA</span></div><div class=\"hero-content\"><span class=\"eyebrow\">AGENT PLATFORM</span><h1>Inteligência especializada,<br>pronta para agir.</h1><p>Hello, World.</p><div class=\"status\"><span class=\"status-dot\"></span> Agent runtime online</div></div></section></main>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<main class=\"landing\"><header class=\"landing-header\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = components.Logo().Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<div class=\"runtime-status\"><span class=\"runtime-status__dot\"></span> Runtime online</div></header><section class=\"hero\"><div class=\"hero__content\"><span class=\"eyebrow\">AGENT PLATFORM</span><h1 class=\"hero__title\">Inteligência especializada,<br>pronta para agir.</h1><p class=\"hero__description\">Crie e execute agentes especializados para tarefas específicas dentro dos seus sistemas.</p><div class=\"hero__actions\"><a class=\"button button--primary\" href=\"/agents\">Explorar plataforma <span aria-hidden=\"true\">→</span></a> <a class=\"button button--secondary\" href=\"/api/health\">Verificar runtime</a></div></div><div class=\"hero__visual\">")
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = components.Symbol().Render(ctx, templ_7745c5c3_Buffer)
+			if templ_7745c5c3_Err != nil {
+				return templ_7745c5c3_Err
+			}
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "<div class=\"trace\"><div class=\"trace__node\"></div><div class=\"trace__line\"></div><div class=\"trace__node trace__node--active\"></div><div class=\"trace__line\"></div><div class=\"trace__node\"></div></div><span class=\"hero__code\">agent.execute()</span></div></section></main>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

@@ -1,31 +1,60 @@
 package pages
 
 import "github.com/freitaseric/aresta/ui/layouts"
+import "github.com/freitaseric/aresta/ui/components"
 
 templ Home() {
 	@layouts.Base("Aresta") {
-		<main class="page">
-			<section class="hero">
-				<div class="brand">
-					<span class="brand-mark">A</span>
-					<span>ARESTA</span>
+		<main class="landing">
+			<header class="landing-header">
+				@components.Logo()
+				<div class="runtime-status">
+					<span class="runtime-status__dot"></span>
+					Runtime online
 				</div>
-				<div class="hero-content">
+			</header>
+			<section class="hero">
+				<div class="hero__content">
 					<span class="eyebrow">
 						AGENT PLATFORM
 					</span>
-					<h1>
+					<h1 class="hero__title">
 						Inteligência especializada,
 						<br/>
 						pronta para agir.
 					</h1>
-					<p>
-						Hello, World.
+					<p class="hero__description">
+						Crie e execute agentes especializados
+						para tarefas específicas dentro dos seus sistemas.
 					</p>
-					<div class="status">
-						<span class="status-dot"></span>
-						Agent runtime online
+					<div class="hero__actions">
+						<a
+							class="button button--primary"
+							href="/agents"
+						>
+							Explorar plataforma
+							<span aria-hidden="true">→</span>
+						</a>
+						<a
+							class="button button--secondary"
+							href="/api/health"
+						>
+							Verificar runtime
+						</a>
 					</div>
+				</div>
+				<div class="hero__visual">
+					@components.Symbol()
+					<div class="trace">
+						<div class="trace__node"></div>
+						<div class="trace__line"></div>
+						<div class="trace__node trace__node--active"></div>
+						<div class="trace__line"></div>
+						<div class="trace__node"></div>
+					</div>
+					<span class="hero__code">
+						agent.execute()
+					</span>
 				</div>
 			</section>
 		</main>
