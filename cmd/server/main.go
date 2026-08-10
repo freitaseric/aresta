@@ -10,6 +10,8 @@ import (
 	"syscall"
 
 	"github.com/freitaseric/aresta/internal/config"
+	"github.com/freitaseric/aresta/internal/database"
+	"github.com/freitaseric/aresta/internal/database/db"
 	"github.com/freitaseric/aresta/internal/web"
 )
 
@@ -40,7 +42,20 @@ func run() error {
 
 	slog.SetDefault(logger)
 
-	router := web.NewRouter()
+	pool, err := database.Open(
+		context.Background(),
+		cfg.Database.URL,
+		cfg.Database.ConnectTimeout,
+	)
+	if err != nil {
+		return err
+	}
+
+	defer pool.Close()
+
+	queries := db.New(pool)
+
+	router := web.NewRouter(queries)
 
 	server := &http.Server{
 		Addr:              cfg.HTTP.Addr,

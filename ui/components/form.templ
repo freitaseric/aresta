@@ -1,0 +1,43 @@
+package components
+
+templ TextField(
+	name string,
+	label string,
+	placeholder string,
+	value string,
+	err string,
+) {
+	<div class="form-field">
+		<label for={ name }>
+			{ label }
+		</label>
+		<input
+			id={ name }
+			name={ name }
+			type="text"
+			value={ value }
+			placeholder={ placeholder }
+			aria-invalid={ err != "" }
+			aria-describedby={ errorID(name, err) }
+		/>
+		if err != "" {
+			<span
+				id={ name + "-error" }
+				class="form-error"
+			>
+				{ err }
+			</span>
+		}
+	</div>
+}
+
+func errorID(
+	name string,
+	err string,
+) string {
+	if err == "" {
+		return ""
+	}
+
+	return name + "-error"
+}

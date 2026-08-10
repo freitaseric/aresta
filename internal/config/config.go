@@ -9,6 +9,7 @@ import (
 type Config struct {
 	Environment string
 	HTTP        HTTPConfig
+	Database    DatabaseConfig
 }
 
 type HTTPConfig struct {
@@ -16,6 +17,11 @@ type HTTPConfig struct {
 	ReadHeaderTimeout time.Duration
 	IdleTimeout       time.Duration
 	ShutdownTimeout   time.Duration
+}
+
+type DatabaseConfig struct {
+	URL            string
+	ConnectTimeout time.Duration
 }
 
 func Load() (Config, error) {
@@ -43,6 +49,11 @@ func Load() (Config, error) {
 		return Config{}, err
 	}
 
+	databaseConnectTimeout, err := durationEnv(
+		"ARESTA_DATABASE_CONNECT_TIMEOUT",
+		5*time.Second,
+	)
+
 	return Config{
 		Environment: env(
 			"ARESTA_ENV",
@@ -58,6 +69,15 @@ func Load() (Config, error) {
 			ReadHeaderTimeout: readHeaderTimeout,
 			IdleTimeout:       idleTimeout,
 			ShutdownTimeout:   shutdownTimeout,
+		},
+
+		Database: DatabaseConfig{
+			URL: env(
+				"ARESTA_DATABASE_URL",
+				"postgres://aresta:aresta_dev@127.0.0.1:5432/aresta?sslmode=disable",
+			),
+
+			ConnectTimeout: databaseConnectTimeout,
 		},
 	}, nil
 }

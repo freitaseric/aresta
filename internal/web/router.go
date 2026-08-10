@@ -3,12 +3,15 @@ package web
 import (
 	"net/http"
 
+	"github.com/freitaseric/aresta/internal/database/db"
 	"github.com/freitaseric/aresta/internal/web/handlers"
 	"github.com/freitaseric/aresta/internal/web/static"
 )
 
-func NewRouter() http.Handler {
+func NewRouter(queries *db.Queries) http.Handler {
 	mux := http.NewServeMux()
+
+	agentsHandler := handlers.NewAgentsHandler(queries)
 
 	// Static assets
 	mux.Handle(
@@ -29,6 +32,26 @@ func NewRouter() http.Handler {
 	mux.HandleFunc(
 		"GET /api/health",
 		handlers.Health,
+	)
+
+	mux.HandleFunc(
+		"GET /agents",
+		agentsHandler.Index,
+	)
+
+	mux.HandleFunc(
+		"GET /agents/new",
+		agentsHandler.New,
+	)
+
+	mux.HandleFunc(
+		"GET /agents/new/close",
+		agentsHandler.CloseNew,
+	)
+
+	mux.HandleFunc(
+		"POST /agents",
+		agentsHandler.Create,
 	)
 
 	return mux

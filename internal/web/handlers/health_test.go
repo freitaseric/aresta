@@ -6,11 +6,10 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/freitaseric/aresta/internal/web"
+	"github.com/freitaseric/aresta/internal/web/handlers"
 )
 
 func TestHealth(t *testing.T) {
-	router := web.NewRouter()
 
 	request := httptest.NewRequest(
 		http.MethodGet,
@@ -20,9 +19,7 @@ func TestHealth(t *testing.T) {
 
 	recorder := httptest.NewRecorder()
 
-	router.ServeHTTP(
-		recorder, request,
-	)
+	handlers.Health(recorder, request)
 
 	if recorder.Code != http.StatusOK {
 		t.Fatalf(

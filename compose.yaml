@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:18.4-alpine
+
+    environment:
+      - POSTGRES_DB=aresta
+      - POSTGRES_USER=aresta
+      - POSTGRES_PASSWORD=aresta_dev
+
+    ports:
+      - "127.0.0.1:5432:5432"
+    
+    volumes:
+      - aresta-postgres:/var/lib/postgresql
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U aresta -d aresta"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  aresta-postgres:

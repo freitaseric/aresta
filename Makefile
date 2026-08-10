@@ -1,3 +1,7 @@
+DATABASE_URL ?= postgres://aresta:aresta_dev@127.0.0.1:5432/aresta?sslmode=disable
+
+export ARESTA_DATABASE_URL := $(DATABASE_URL)
+
 .PHONY: dev generate fmt vet test build run check
 
 dev:
@@ -26,3 +30,36 @@ run: generate
 	go run ./cmd/server
 
 check: generate fmt vet test build
+
+db-up:
+	docker compose up -d postgres
+
+db-down:
+	docker compose down
+
+db-logs:
+	docker compose logs -f postgres
+
+migrate-up:
+	go tool goose \
+		-dir db/migrations \
+		postgres \
+		"$(DATABASE_URL)" \
+		up
+
+migrate-down:
+	go tool goose \
+		-dir db/migrations \
+		postgres \
+		"$(DATABASE_URL)" \
+		down
+
+migrate-status:
+	go tool goose \
+		-dir db/migrations \
+		postgres \
+		"$(DATABASE_URL)" \
+		status
+
+sqlc:
+	go tool sqlc generate
