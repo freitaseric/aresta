@@ -6,6 +6,7 @@ import (
 	"github.com/freitaseric/aresta/internal/config"
 	"github.com/freitaseric/aresta/internal/database/db"
 	"github.com/freitaseric/aresta/internal/web/handlers"
+	"github.com/freitaseric/aresta/internal/web/middleware"
 	"github.com/freitaseric/aresta/internal/web/static"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -62,5 +63,7 @@ func NewRouter(config config.Config, pool *pgxpool.Pool, queries *db.Queries) ht
 		agentsHandler.Create,
 	)
 
-	return mux
+	return middleware.RequestID(
+		middleware.Recover(mux),
+	)
 }

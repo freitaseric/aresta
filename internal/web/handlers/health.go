@@ -2,10 +2,11 @@ package handlers
 
 import (
 	"context"
-	"encoding/json"
 	"net/http"
 
+	"github.com/freitaseric/aresta/internal/apperror"
 	"github.com/freitaseric/aresta/internal/config"
+	"github.com/freitaseric/aresta/internal/web/response"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -23,22 +24,26 @@ func NewHealthHandler(config config.Config, pool *pgxpool.Pool) *HealthHandler {
 }
 
 func (h *HealthHandler) Index(w http.ResponseWriter, r *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-
-	response := healthResponse{
-		Status: "ok",
-	}
-
-	if err := json.NewEncoder(w).Encode(response); err != nil {
-		http.Error(w, "failed to enconde response", http.StatusInternalServerError)
-	}
+	response.JSON(
+		w,
+		http.StatusOK,
+		healthResponse{Status: "ok"},
+	)
 }
 
 func (h *HealthHandler) Ready(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 
 	if h.pool == nil {
-		http.Error(w, "database pool is unavailable", http.StatusServiceUnavailable)
+		response.Error(
+			w,
+			r,
+			apperror.Unavailable(
+				"database_unavailable",
+				"banco de dados indisponível.",
+				nil,
+			),
+		)
 		return
 	}
 
@@ -46,10 +51,21 @@ func (h *HealthHandler) Ready(w http.ResponseWriter, r *http.Request) {
 	defer cancel()
 
 	if err := h.pool.Ping(ctx); err != nil {
-		http.Error(w, "database is unavailable", http.StatusServiceUnavailable)
+		response.Error(
+			w,
+			r,
+			apperror.Unavailable(
+				"database_unavailable",
+				"banco de dados indisponível.",
+				nil,
+			),
+		)
 		return
 	}
 
-	w.WriteHeader(http.StatusOK)
-	_ = json.NewEncoder(w).Encode(healthResponse{Status: "ok"})
+	response.JSON(
+		w,
+		http.StatusOK,
+		healthResponse{Status: "ok"},
+	)
 }
