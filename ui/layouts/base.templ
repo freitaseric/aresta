@@ -17,6 +17,10 @@ templ Base(title string) {
 				name="description"
 				content="Aresta — inteligência especializada, pronta para agir."
 			/>
+			<meta
+				name="htmx-config"
+				content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true,"error":true},{"code":"[45]..","swap":false,"error":true}]}'
+			/>
 			<title>{ title }</title>
 			<link
 				rel="icon"

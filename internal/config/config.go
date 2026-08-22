@@ -53,6 +53,9 @@ func Load() (Config, error) {
 		"ARESTA_DATABASE_CONNECT_TIMEOUT",
 		5*time.Second,
 	)
+	if err != nil {
+		return Config{}, err
+	}
 
 	return Config{
 		Environment: env(

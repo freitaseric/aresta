@@ -55,7 +55,7 @@ func run() error {
 
 	queries := db.New(pool)
 
-	router := web.NewRouter(queries)
+	router := web.NewRouter(cfg, pool, queries)
 
 	server := &http.Server{
 		Addr:              cfg.HTTP.Addr,
