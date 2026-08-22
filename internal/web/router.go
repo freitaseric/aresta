@@ -3,14 +3,17 @@ package web
 import (
 	"net/http"
 
+	"github.com/freitaseric/aresta/internal/config"
 	"github.com/freitaseric/aresta/internal/database/db"
 	"github.com/freitaseric/aresta/internal/web/handlers"
 	"github.com/freitaseric/aresta/internal/web/static"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-func NewRouter(queries *db.Queries) http.Handler {
+func NewRouter(config config.Config, pool *pgxpool.Pool, queries *db.Queries) http.Handler {
 	mux := http.NewServeMux()
 
+	healthHandler := handlers.NewHealthHandler(config, pool)
 	agentsHandler := handlers.NewAgentsHandler(queries)
 
 	// Static assets
@@ -31,7 +34,12 @@ func NewRouter(queries *db.Queries) http.Handler {
 
 	mux.HandleFunc(
 		"GET /api/health",
-		handlers.Health,
+		healthHandler.Index,
+	)
+
+	mux.HandleFunc(
+		"GET /api/health/ready",
+		healthHandler.Ready,
 	)
 
 	mux.HandleFunc(
