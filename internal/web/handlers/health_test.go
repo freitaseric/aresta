@@ -47,3 +47,43 @@ func TestHealth(t *testing.T) {
 		)
 	}
 }
+
+func TestHealthReadyWithoutDatabase(t *testing.T) {
+	healthHandler := handlers.NewHealthHandler(config.Config{}, nil)
+
+	request := httptest.NewRequest(
+		http.MethodGet,
+		"/api/health/ready",
+		nil,
+	)
+
+	recorder := httptest.NewRecorder()
+
+	healthHandler.Ready(recorder, request)
+
+	if recorder.Code != http.StatusServiceUnavailable {
+		t.Fatalf(
+			"expected status %d, got %d",
+			http.StatusServiceUnavailable,
+			recorder.Code,
+		)
+	}
+
+	var response struct {
+		Error struct {
+			Code string `json:"code"`
+		} `json:"error"`
+	}
+
+	if err := json.NewDecoder(recorder.Body).Decode(&response); err != nil {
+		t.Fatal(err)
+	}
+
+	if response.Error.Code != "database_unavailable" {
+		t.Fatalf(
+			"expected error code %q, got %q",
+			"database_unavailable",
+			response.Error.Code,
+		)
+	}
+}

@@ -1,0 +1,32 @@
+meta {
+  name: create-agent
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/agents
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  Accept: text/html
+  Content-Type: application/x-www-form-urlencoded
+}
+
+script:pre-request {
+  bru.setVar("agentSlug", "api-test-agent-" + Date.now());
+}
+
+body:form-urlencoded {
+  name: API Test Agent
+  slug: {{agentSlug}}
+  description: Agente criado pelos testes automatizados
+}
+
+tests {
+  test("creates the agent", function () {
+    expect(res.status).to.equal(201);
+  });
+}

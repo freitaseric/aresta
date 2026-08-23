@@ -1,0 +1,28 @@
+meta {
+  name: create-agent-invalid
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/agents
+  body: formUrlEncoded
+  auth: none
+}
+
+headers {
+  Accept: text/html
+  Content-Type: application/x-www-form-urlencoded
+}
+
+body:form-urlencoded {
+  name:
+  slug: Slug Inválido
+  description:
+}
+
+tests {
+  test("rejects invalid agent data", function () {
+    expect(res.status).to.equal(422);
+  });
+}

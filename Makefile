@@ -63,3 +63,15 @@ migrate-status:
 
 sqlc:
 	go tool sqlc generate
+
+api-test:
+	cd api-tests && bru run \
+		--env-file environments/local.bru \
+		--bail
+
+api-test-ci:
+	mkdir -p tmp
+	cd api-tests && bru run \
+		--env-file environments/ci.bru \
+		--bail \
+		--reporter-junit ../tmp/api-tests.xml
