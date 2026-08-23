@@ -45,23 +45,17 @@ jobs:
       - name: Install Go dependencies
         run: go mod download
 
-      - name: Generate templ files
-        run: go tool templ generate
-
       - name: Apply migrations
         env:
           ARESTA_DATABASE_URL: postgres://aresta:aresta_dev@127.0.0.1:5432/aresta?sslmode=disable
-        run: |
-          go run github.com/pressly/goose/v3/cmd/goose \
-            -dir db/migrations \
-            postgres "$ARESTA_DATABASE_URL" up
+        run: make migrate-up
 
       - name: Start application
         env:
           ARESTA_DATABASE_URL: postgres://aresta:aresta_dev@127.0.0.1:5432/aresta?sslmode=disable
           ARESTA_HTTP_ADDR: 127.0.0.1:8080
         run: |
-          go run ./cmd/server > /tmp/aresta.log 2>&1 &
+          make run > /tmp/aresta.log 2>&1 &
           echo $! > /tmp/aresta.pid
       
       - name: Wait for application
@@ -78,13 +72,7 @@ jobs:
           exit 1
     
       - name: Run API tests
-        run: |
-          mkdir -p tmp
-          cd api-tests
-          bru run \
-            --env-file environments/ci.bru \
-            --bail \
-            --reporter-junit ../tmp/api-tests.xml
+        run: make api-test-ci
 
       - name: Publish API test results
         if: always()
