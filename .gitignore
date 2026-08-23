@@ -29,3 +29,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+api-tests/environments/local.secret.bru
+tmp/
