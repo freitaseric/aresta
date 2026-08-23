@@ -21,7 +21,7 @@ func TestErrorWritesStandardResponse(t *testing.T) {
 		req,
 		apperror.Conflict(
 			"agent_slug_already_exists",
-			"Já existe um agente com este slug.",
+			"An agent with this slug already exists.",
 			map[string]string{"field": "slug"},
 		),
 	)

@@ -4,7 +4,7 @@ import "github.com/freitaseric/aresta/ui/layouts"
 import "github.com/freitaseric/aresta/ui/components"
 
 templ Agents(items []AgentListItem) {
-	@layouts.Base("Agentes - Aresta") {
+	@layouts.Base("Agents - Aresta") {
 		<main class="agents-page">
 			<header class="agents-header">
 				@components.Logo()
@@ -12,7 +12,7 @@ templ Agents(items []AgentListItem) {
 					class="button button--secondary"
 					href="/"
 				>
-					← Voltar
+					← Back
 				</a>
 			</header>
 			@AgentsWorkspace(items, nil)
@@ -26,15 +26,15 @@ templ AgentsWorkspace(items []AgentListItem, form *AgentForm) {
 			<div class="agents-toolbar">
 				<div class="section-heading">
 					<span class="eyebrow">AGENTS</span>
-					<h1>Agentes</h1>
+					<h1>Agents</h1>
 					<p>
-						Especialistas disponíveis
-						na plataforma.
+						Specialists available
+						in the platform.
 					</p>
 				</div>
 				<button class="button button--primary" hx-get="/agents/new" hx-target="#agent-editor" hx-swap="innerHTML">
 					<span>+</span>
-					Novo agente
+					New agent
 				</button>
 			</div>
 			@AgentList(items)
@@ -54,10 +54,10 @@ templ AgentList(items []AgentListItem) {
 				<div class="empty-state__symbol">
 					<span>+</span>
 				</div>
-				<h2>Nenhum agente criado</h2>
+				<h2>No agents created</h2>
 				<p>
-					Crie seu primeiro especialista
-					para começar.
+					Create your first specialist
+					to get started.
 				</p>
 			</div>
 		} else {
@@ -91,7 +91,7 @@ templ AgentCreateForm(form AgentForm) {
 				<span class="eyebrow">
 					NEW AGENT
 				</span>
-				<h2>Novo agente</h2>
+					<h2>New agent</h2>
 			</div>
 			<button
 				type="button"
@@ -99,14 +99,14 @@ templ AgentCreateForm(form AgentForm) {
 				hx-get="/agents/new/close"
 				hx-target="#agent-editor"
 				hx-swap="innerHTML"
-				aria-label="Fechar formulário"
+				aria-label="Close form"
 			>
 				×
 			</button>
 		</div>
 		<p class="agent-form-panel__description">
-			Configure a identidade inicial do agente.
-			As capacidades serão definidas posteriormente.
+			Configure the agent's initial identity.
+			Capabilities will be defined later.
 		</p>
 		if form.Errors.General != "" {
 			<div
@@ -125,8 +125,8 @@ templ AgentCreateForm(form AgentForm) {
 		>
 			@components.TextField(
 				"name",
-				"Nome",
-				"Ex.: Analisador de Ata de Eleição",
+				"Name",
+				"E.g.: Election Minutes Analyzer",
 				form.Name,
 				form.Errors.Name,
 			)
@@ -139,13 +139,13 @@ templ AgentCreateForm(form AgentForm) {
 			)
 			<div class="form-field">
 				<label for="description">
-					Descrição
+					Description
 				</label>
 				<textarea
 					id="description"
 					name="description"
 					rows="5"
-					placeholder="Descreva a responsabilidade deste agente."
+					placeholder="Describe this agent's responsibility."
 					aria-describedby={ templDescriptionErrorID(
 							form.Errors.Description,
 						) }
@@ -167,13 +167,13 @@ templ AgentCreateForm(form AgentForm) {
 					hx-target="#agent-editor"
 					hx-swap="innerHTML"
 				>
-					Cancelar
+					Cancel
 				</button>
 				<button
 					type="submit"
 					class="button button--primary"
 				>
-					Criar agente
+					Create agent
 				</button>
 			</div>
 		</form>

@@ -28,28 +28,28 @@ func validateAgentForm(
 
 	if form.Name == "" {
 		form.Errors.Name =
-			"O nome do agente é obrigatório."
+			"Agent name is required."
 	} else if len(form.Name) > 120 {
 		form.Errors.Name =
-			"O nome deve ter no máximo 120 caracteres."
+			"Name must be at most 120 characters."
 	}
 
 	if form.Slug == "" {
 		form.Errors.Slug =
-			"O slug é obrigatório."
+			"Slug is required."
 	} else if len(form.Slug) > 120 {
 		form.Errors.Slug =
-			"O slug deve ter no máximo 120 caracteres."
+			"Slug must be at most 120 characters."
 	} else if !agentSlugPattern.MatchString(
 		form.Slug,
 	) {
 		form.Errors.Slug =
-			"Use somente letras minúsculas, números e hífens."
+			"Use only lowercase letters, numbers, and hyphens."
 	}
 
 	if len(form.Description) > 1000 {
 		form.Errors.Description =
-			"A descrição deve ter no máximo 1000 caracteres."
+			"Description must be at most 1000 characters."
 	}
 
 	return form

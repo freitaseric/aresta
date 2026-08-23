@@ -25,7 +25,7 @@ func Error(w http.ResponseWriter, r *http.Request, err error) {
 
 	if !errors.As(err, &appErr) {
 		appErr = apperror.Internal(
-			"Não foi possível processar a solicitação.",
+			"The request could not be processed.",
 			err,
 		)
 	}

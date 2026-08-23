@@ -162,7 +162,7 @@ func (h *AgentsHandler) Create(
 	if err != nil {
 		if isUniqueViolation(err) {
 			form.Errors.Slug =
-				"Já existe um agente com este slug."
+				"An agent with this slug already exists."
 
 			h.renderWorkspace(
 				w,

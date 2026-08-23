@@ -40,7 +40,7 @@ func (h *HealthHandler) Ready(w http.ResponseWriter, r *http.Request) {
 			r,
 			apperror.Unavailable(
 				"database_unavailable",
-				"banco de dados indisponível.",
+				"Database is unavailable.",
 				nil,
 			),
 		)
@@ -56,7 +56,7 @@ func (h *HealthHandler) Ready(w http.ResponseWriter, r *http.Request) {
 			r,
 			apperror.Unavailable(
 				"database_unavailable",
-				"banco de dados indisponível.",
+					"Database is unavailable.",
 				nil,
 			),
 		)
